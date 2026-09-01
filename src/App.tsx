@@ -16,6 +16,7 @@ import { ProductPage } from './pages/ProductPage';
 import { AccountPage } from './pages/AccountPage';
 import { LegalPage } from './pages/LegalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { SEOHead } from './components/SEOHead';
 
 const StorefrontInner: React.FC = () => {
   const { route, navigateToCatalog, navigateToAccount, navigateToLegal } = useRouter();
@@ -23,6 +24,9 @@ const StorefrontInner: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] text-neutral-900 flex flex-col selection:bg-neutral-900 selection:text-white">
+      {/* Dynamic SEO Head Manager for Open Graph, Canonical, and Product Sitelinks */}
+      <SEOHead />
+
       {/* 1. Global Header with navigation */}
       <Header
         currentView={route.type === 'product' ? 'catalog' : (route.type as any)}

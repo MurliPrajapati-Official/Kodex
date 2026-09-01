@@ -23,12 +23,16 @@ export const SearchHero: React.FC<SearchHeroProps> = ({
   // Filter recommendations matching search query
   const matchingSuggestions = searchQuery.trim() === ''
     ? []
-    : products.filter(p =>
-        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.tagline.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.description.toLowerCase().includes(searchQuery.toLowerCase())
-      ).slice(0, 4);
+    : products.filter(p => {
+        const q = searchQuery.toLowerCase();
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.tagline.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          (q.includes('asset') || q.includes('website') || q.includes('tool') || q.includes('resource'))
+        );
+      }).slice(0, 4);
 
   const handleSelectQuery = (query: string) => {
     setSearchQuery(query);
@@ -57,10 +61,10 @@ export const SearchHero: React.FC<SearchHeroProps> = ({
 
   const categories = [
     { label: 'All Assets', value: '' },
+    { label: 'Website Assets', value: 'asset' },
     { label: 'Resource Databases', value: 'resource' },
     { label: 'UI & Design', value: 'ui' },
-    { label: 'AI Prompts', value: 'prompt' },
-    { label: 'Cloud Architecture', value: 'architecture' },
+    { label: 'Templates', value: 'template' },
   ];
 
   return (

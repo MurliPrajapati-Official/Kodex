@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Direct sitemap reference for Googlebot & search engine indexers
+Sitemap: https://kodex.pages.dev/sitemap.xml

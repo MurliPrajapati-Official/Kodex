@@ -90,14 +90,21 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="flex items-center gap-2 sm:gap-4 shrink-0">
               <button
                 onClick={onNavigateToCatalog}
-                className="flex items-baseline gap-2 sm:gap-3 text-left focus:outline-none group cursor-pointer"
+                className="flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none group cursor-pointer"
               >
-                <span className="font-serif text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-black group-hover:text-neutral-800 transition-colors">
-                  KODEX
-                </span>
-                <span className="text-xs sm:text-sm font-bold text-neutral-600 hidden md:inline-block border-l-2 border-black pl-3">
-                  Prompt & Asset Store
-                </span>
+                {/* Themed Neo-Brutalist Logo Icon */}
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FFE600] border-2 border-black shadow-[2.5px_2.5px_0px_#000] flex items-center justify-center shrink-0 group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] group-hover:shadow-[3.5px_3.5px_0px_#000] transition-all">
+                  <span className="font-serif font-black text-xl sm:text-2xl text-black select-none leading-none">K</span>
+                </div>
+
+                <div className="flex items-baseline gap-2 sm:gap-3">
+                  <span className="font-serif text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-black group-hover:text-neutral-800 transition-colors">
+                    KODEX
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-neutral-600 hidden md:inline-block border-l-2 border-black pl-3">
+                    Website Assets & Toolkits
+                  </span>
+                </div>
               </button>
             </div>
 
@@ -303,6 +310,11 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 id="header-mobile-menu-trigger"
                 onClick={() => setIsMobileMenuOpen(true)}
+                className="neo-btn p-2 rounded-lg bg-white text-black hover:bg-neutral-100 cursor-pointer"
+                aria-label="Open Navigation Menu"
+              >
+                <Menu className="w-5 h-5 text-black stroke-[2.5]" />
+              </button>
 
             </div>
 

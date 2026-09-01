@@ -230,6 +230,7 @@ export const RESOURCE_PILLARS: ResourcePillar[] = [
 
 export const SEARCH_RECOMMENDATIONS = [
   { label: 'All Items', query: '' },
+  { label: 'Website Assets', query: 'assets' },
   { label: 'UI Components', query: 'components' },
   { label: '3D Inspiration', query: '3d' },
   { label: 'Animation', query: 'animation' },

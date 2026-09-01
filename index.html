@@ -3,15 +3,80 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KODEX — Digital Products & Developer Assets Store</title>
-    <meta name="description" content="Minimalist digital storefront for developer toolkits, curated resource master databases, prompt vaults, and digital engineering assets." />
-    <meta property="og:title" content="KODEX — Digital Products & Developer Assets Store" />
-    <meta property="og:description" content="Minimalist digital storefront for developer toolkits, curated resource master databases, prompt vaults, and digital engineering assets." />
+    <title>KODEX — Digital Products, Website Assets & Developer Toolkits</title>
+    
+    <!-- Neo-Brutalist Themed Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://kodex.pages.dev/" />
+
+    <!-- Search Engine Indexing & Robots -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="description" content="Instant digital access to curated website assets, UI/UX component databases, prompt vaults, architecture blueprints, and production engineering toolkits." />
+    <meta name="keywords" content="website assets, web design assets, UI UX database, developer toolkits, react components, prompt vault, Kodex" />
+    <meta name="author" content="KODEX" />
+    <meta name="theme-color" content="#FFE600" />
+
+    <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:site_name" content="KODEX" />
+    <meta property="og:title" content="KODEX — Digital Products, Website Assets & Developer Toolkits" />
+    <meta property="og:description" content="Instant digital access to curated website assets, UI/UX component databases, prompt vaults, architecture blueprints, and production engineering toolkits." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kodex.pages.dev/" />
+    <meta property="og:image" content="https://kodex.pages.dev/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@kodex_assets" />
+    <meta name="twitter:title" content="KODEX — Digital Products, Website Assets & Developer Toolkits" />
+    <meta name="twitter:description" content="Instant digital access to curated website assets, UI/UX component databases, prompt vaults, architecture blueprints, and production engineering toolkits." />
+    <meta name="twitter:image" content="https://kodex.pages.dev/og-image.svg" />
+
+    <!-- Google Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://kodex.pages.dev/#website",
+          "url": "https://kodex.pages.dev/",
+          "name": "KODEX",
+          "alternateName": ["Kodex Digital Store", "Kodex Website Assets", "KODEX Assets"],
+          "description": "Storefront for curated website assets, UI/UX component libraries, prompt vaults, and developer toolkits.",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://kodex.pages.dev/catalog?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://kodex.pages.dev/#organization",
+          "name": "KODEX",
+          "url": "https://kodex.pages.dev/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://kodex.pages.dev/logo.svg"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Typography Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <script src="https://accounts.google.com/gsi/client" async defer></script>
   </head>
   <body class="bg-[#FAF9F5] text-neutral-900 antialiased selection:bg-neutral-900 selection:text-white min-h-screen">
@@ -19,4 +84,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
