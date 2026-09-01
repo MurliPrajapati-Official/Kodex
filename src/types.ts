@@ -60,6 +60,10 @@ export interface OrderRecord {
   paymentMethod: 'UPI' | 'Card' | 'NetBanking' | 'QR' | 'Free Grant' | 'UPI (QR / App)' | 'Community Grant (Free Bypass)';
   customerEmail: string;
   customerName?: string;
+  transactionId?: string;
+  aiVerified?: boolean;
+  aiConfidence?: number;
+  aiNotes?: string;
   downloadUrl?: string;
   rawPrompt?: string;
   githubRepoUrl?: string;

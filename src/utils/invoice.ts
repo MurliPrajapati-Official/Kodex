@@ -93,6 +93,7 @@ export const generateAndDownloadInvoice = (
         <div class="party-name">${customerName}</div>
         <div class="party-detail">${customerEmail}</div>
         <div class="party-detail">Payment: ${paymentMethod}</div>
+        ${order.transactionId ? `<div class="party-detail">Ref / UTR: <strong>${order.transactionId}</strong></div>` : ''}
       </div>
     </div>
 

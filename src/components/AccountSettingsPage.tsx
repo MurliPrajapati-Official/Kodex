@@ -360,6 +360,14 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                               <span className="text-[11px] text-neutral-500 font-mono">
                                 SKU: {product.sku}
                               </span>
+                              {order?.transactionId && (
+                                <>
+                                  <span className="text-neutral-300">•</span>
+                                  <span className="text-[11px] text-neutral-700 font-mono font-bold">
+                                    Ref: {order.transactionId}
+                                  </span>
+                                </>
+                              )}
                             </div>
                             <h3 className="font-serif text-lg sm:text-xl font-bold text-neutral-950 mt-0.5">
                               {product.name}
