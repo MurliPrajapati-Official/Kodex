@@ -82,13 +82,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => unsubscribe();
   }, [user]);
 
-  // Enforce mandatory login on Add to Cart
+  // Add to Cart (allows guest visitors to add items seamlessly)
   const addToCart = (product: Product): boolean => {
-    if (!isAuthenticated || !user) {
-      openAuthModal(`Please log in with your Google account to add "${product.name}" to your cart.`);
-      return false;
-    }
-
     if (!items.some(i => i.id === product.id)) {
       setItems(prev => [...prev, product]);
       logEvent('cart_add', `Added ${product.name} (₹${product.price}) to cart`, product.name);

@@ -75,14 +75,6 @@ export const AnalyticsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     localStorage.setItem(DPDP_CONSENT_KEY, String(given));
   };
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(ANALYTICS_STORAGE_KEY, JSON.stringify(events.slice(0, 100)));
-    } catch {
-      // ignore
-    }
-  }, [events]);
-
   const logEvent = (type: AnalyticsEvent['type'], details: string, item?: string) => {
     const locations = ['Bengaluru, IN', 'Mumbai, IN', 'New Delhi, IN', 'Hyderabad, IN', 'Pune, IN', 'Chennai, IN'];
     const randomLoc = locations[Math.floor(Math.random() * locations.length)];

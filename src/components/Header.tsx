@@ -82,20 +82,20 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#FAF9F5]/95 backdrop-blur-md border-b border-neutral-300">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-15 sm:h-18 lg:h-20 gap-2">
+      <header className="sticky top-0 z-40 bg-[#FAF9F5]/95 backdrop-blur-md border-b-[2.5px] border-black">
+        <div className="max-w-[1536px] w-full mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="flex items-center justify-between h-16 sm:h-18 lg:h-20 gap-2">
             
             {/* Brand Logo */}
             <div className="flex items-center gap-2 sm:gap-4 shrink-0">
               <button
                 onClick={onNavigateToCatalog}
-                className="flex items-baseline gap-2 sm:gap-3 text-left focus:outline-none group"
+                className="flex items-baseline gap-2 sm:gap-3 text-left focus:outline-none group cursor-pointer"
               >
-                <span className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-950 group-hover:text-black transition-colors">
+                <span className="font-serif text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-black group-hover:text-neutral-800 transition-colors">
                   KODEX
                 </span>
-                <span className="text-xs sm:text-sm font-medium text-neutral-600 hidden md:inline-block border-l border-neutral-300 pl-3">
+                <span className="text-xs sm:text-sm font-bold text-neutral-600 hidden md:inline-block border-l-2 border-black pl-3">
                   Prompt & Asset Store
                 </span>
               </button>
@@ -105,7 +105,7 @@ export const Header: React.FC<HeaderProps> = ({
             {currentView !== 'catalog' && (
               <button
                 onClick={onNavigateToCatalog}
-                className="hidden lg:flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-neutral-800 hover:text-black border border-neutral-300 hover:border-neutral-900 rounded-lg bg-white transition-colors"
+                className="hidden lg:flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-black border-2 border-black rounded-lg bg-white shadow-[2px_2px_0px_#000] hover:shadow-[3px_3px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
               >
                 <Store className="w-4 h-4" />
                 <span>Store Catalog</span>
@@ -121,7 +121,7 @@ export const Header: React.FC<HeaderProps> = ({
                   id="google-login-header-btn"
                   onClick={handleGoogleLogin}
                   disabled={isLoggingIn}
-                  className="flex items-center gap-2 bg-neutral-900 hover:bg-black text-white px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md transition-all shadow-xs active:scale-[0.98] shrink-0"
+                  className="neo-btn-primary flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-black rounded-xl shrink-0"
                 >
                   <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                     <path
@@ -151,21 +151,21 @@ export const Header: React.FC<HeaderProps> = ({
                   <button
                     id="header-vault-btn"
                     onClick={() => onNavigateToAccount('vault')}
-                    className={`flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold border rounded-md transition-colors shrink-0 ${
+                    className={`neo-btn flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold rounded-xl transition-colors shrink-0 ${
                       currentView === 'account'
-                        ? 'border-neutral-900 bg-neutral-900 text-white'
-                        : 'border-neutral-800 bg-white hover:bg-neutral-50 text-neutral-900'
+                        ? 'bg-black text-white'
+                        : 'bg-white text-black'
                     }`}
                     title="My Digital Vault"
                   >
-                    <Lock className={`w-3.5 h-3.5 ${currentView === 'account' ? 'text-white' : 'text-neutral-800'}`} />
+                    <Lock className={`w-3.5 h-3.5 ${currentView === 'account' ? 'text-white' : 'text-black'}`} />
                     <span>Vault</span>
                     {user && user.purchasedProductIds.length > 0 && (
                       <span
-                        className={`text-xs font-bold px-1.5 py-0.2 rounded-full ${
+                        className={`text-xs font-black px-1.5 py-0.2 rounded-full border border-black ${
                           currentView === 'account'
-                            ? 'bg-white text-neutral-900'
-                            : 'bg-neutral-900 text-white'
+                            ? 'bg-white text-black'
+                            : 'bg-[#FFE600] text-black'
                         }`}
                       >
                         {user.purchasedProductIds.length}
@@ -178,37 +178,35 @@ export const Header: React.FC<HeaderProps> = ({
                     <button
                       id="user-profile-trigger"
                       onClick={() => setShowUserMenu(!showUserMenu)}
-                      className="flex items-center gap-2 px-3 py-2 rounded-md border border-neutral-300 hover:border-neutral-400 bg-white transition-all text-xs sm:text-sm font-medium max-w-[160px]"
+                      className="neo-btn flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-black text-xs sm:text-sm font-bold max-w-[160px]"
                     >
-                      <span className="font-bold text-neutral-950 truncate">
+                      <span className="font-bold text-black truncate">
                         {user.name}
                       </span>
-                      <ChevronDown className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
+                      <ChevronDown className="w-3.5 h-3.5 text-black shrink-0" />
                     </button>
 
                     {/* Dropdown Menu */}
                     {showUserMenu && (
-                      <div className="absolute right-0 mt-2 w-64 sm:w-72 bg-white border border-neutral-300 rounded-lg shadow-xl z-50 py-1.5 divide-y divide-neutral-100 animate-in fade-in duration-100">
-                        <div className="px-3.5 py-2.5 bg-neutral-50/70">
-                          <p className="font-bold text-neutral-950 text-sm truncate">{user.name}</p>
-                          <p className="text-xs text-neutral-600 truncate">{user.email}</p>
+                      <div className="absolute right-0 mt-2 w-64 sm:w-72 bg-white border-[2.5px] border-black rounded-xl shadow-[5px_5px_0px_#000] z-50 py-1.5 divide-y-2 divide-black animate-in fade-in duration-100">
+                        <div className="px-4 py-3 bg-[#FFE600]/30">
+                          <p className="font-serif font-black text-black text-sm truncate">{user.name}</p>
+                          <p className="text-xs text-neutral-700 font-medium truncate">{user.email}</p>
                         </div>
 
-                        <div className="py-1.5 space-y-0.5">
+                        <div className="py-1">
                           <button
                             onClick={() => {
                               setShowUserMenu(false);
                               onNavigateToAccount('orders');
                             }}
-                            className="w-full text-left px-3.5 py-2 text-xs sm:text-sm font-medium text-neutral-900 hover:bg-neutral-100 flex items-center justify-between transition-colors"
+                            className="w-full text-left px-4 py-2.5 text-xs sm:text-sm font-bold text-black hover:bg-[#FFE600]/20 flex items-center justify-between transition-colors"
                           >
                             <span className="flex items-center gap-2">
-                              <PackageCheck className="w-4 h-4 text-neutral-700" />
-                              <span>My Orders & Invoices</span>
+                              <ShoppingBag className="w-4 h-4 text-black" />
+                              <span>Order Receipts</span>
                             </span>
-                            <span className="text-[10px] font-bold bg-neutral-100 px-1.5 py-0.5 rounded text-neutral-700">
-                              {user.purchasedProductIds.length}
-                            </span>
+                            <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
                           </button>
 
                           <button
@@ -216,10 +214,10 @@ export const Header: React.FC<HeaderProps> = ({
                               setShowUserMenu(false);
                               onNavigateToAccount('vault');
                             }}
-                            className="w-full text-left px-3.5 py-2 text-xs sm:text-sm font-medium text-neutral-900 hover:bg-neutral-100 flex items-center justify-between transition-colors"
+                            className="w-full text-left px-4 py-2.5 text-xs sm:text-sm font-bold text-black hover:bg-[#FFE600]/20 flex items-center justify-between transition-colors"
                           >
                             <span className="flex items-center gap-2">
-                              <Lock className="w-4 h-4 text-neutral-700" />
+                              <Lock className="w-4 h-4 text-black" />
                               <span>My Digital Vault</span>
                             </span>
                           </button>
@@ -229,9 +227,9 @@ export const Header: React.FC<HeaderProps> = ({
                               setShowUserMenu(false);
                               onNavigateToAccount('profile');
                             }}
-                            className="w-full text-left px-3.5 py-2 text-xs sm:text-sm font-medium text-neutral-900 hover:bg-neutral-100 flex items-center gap-2 transition-colors"
+                            className="w-full text-left px-4 py-2.5 text-xs sm:text-sm font-bold text-black hover:bg-[#FFE600]/20 flex items-center gap-2 transition-colors"
                           >
-                            <User className="w-4 h-4 text-neutral-700" />
+                            <User className="w-4 h-4 text-black" />
                             <span>Profile Settings</span>
                           </button>
 
@@ -240,9 +238,9 @@ export const Header: React.FC<HeaderProps> = ({
                               setShowUserMenu(false);
                               onNavigateToAccount('preferences');
                             }}
-                            className="w-full text-left px-3.5 py-2 text-xs sm:text-sm font-medium text-neutral-900 hover:bg-neutral-100 flex items-center gap-2 transition-colors"
+                            className="w-full text-left px-4 py-2.5 text-xs sm:text-sm font-bold text-black hover:bg-[#FFE600]/20 flex items-center gap-2 transition-colors"
                           >
-                            <Settings className="w-4 h-4 text-neutral-700" />
+                            <Settings className="w-4 h-4 text-black" />
                             <span>Account Preferences</span>
                           </button>
                         </div>
@@ -253,9 +251,9 @@ export const Header: React.FC<HeaderProps> = ({
                               setShowUserMenu(false);
                               logout();
                             }}
-                            className="w-full text-left px-3.5 py-2 text-xs sm:text-sm font-semibold text-red-600 hover:bg-red-50 flex items-center gap-2"
+                            className="w-full text-left px-4 py-2.5 text-xs sm:text-sm font-bold text-red-600 hover:bg-red-50 flex items-center gap-2 transition-colors"
                           >
-                            <LogOut className="w-4 h-4" />
+                            <LogOut className="w-4 h-4 text-red-600" />
                             <span>Sign Out</span>
                           </button>
                         </div>
@@ -270,50 +268,41 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 id="header-cart-btn"
                 onClick={() => setIsCartOpen(true)}
-                className="relative flex items-center gap-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-950 border border-neutral-300 px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors shrink-0"
+                className="neo-btn flex items-center gap-2 bg-white text-black px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold shrink-0"
                 title="Shopping Cart"
               >
-                <ShoppingBag className="w-4 h-4 text-neutral-900" />
+                <ShoppingBag className="w-4 h-4 text-black" />
                 <span>Cart</span>
-                <span className="bg-neutral-900 text-white text-xs font-bold px-1.5 py-0.2 rounded-full">
+                <span className="bg-[#FFE600] text-black text-xs font-black px-2 py-0.5 rounded-full border border-black">
                   {items.length}
                 </span>
               </button>
 
             </div>
 
-            {/* Mobile Header Controls (Uncluttered, just Cart + Menu Slider button) */}
+            {/* Mobile Header Controls */}
             <div className="flex md:hidden items-center gap-2">
               
               {/* Mobile Cart Button */}
               <button
                 id="header-cart-btn-mobile"
                 onClick={() => setIsCartOpen(true)}
-                className="relative flex items-center gap-1 bg-white hover:bg-neutral-100 text-neutral-950 border border-neutral-300 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors"
+                className="neo-btn flex items-center gap-1.5 bg-white text-black px-3 py-1.5 rounded-lg text-xs font-bold"
                 title="Shopping Cart"
                 aria-label="Shopping Cart"
               >
-                <ShoppingBag className="w-4 h-4 text-neutral-900" />
+                <ShoppingBag className="w-4 h-4 text-black" />
                 {items.length > 0 && (
-                  <span className="bg-neutral-900 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+                  <span className="bg-[#FFE600] text-black text-[10px] font-black px-1.5 py-0.2 rounded-full border border-black">
                     {items.length}
                   </span>
                 )}
               </button>
 
-              {/* Mobile Slider Menu Trigger */}
+              {/* Mobile Hamburger Button */}
               <button
-                id="mobile-slider-menu-trigger"
+                id="header-mobile-menu-trigger"
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="flex items-center gap-1.5 bg-neutral-950 hover:bg-black text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-xs active:scale-95"
-                aria-label="Open Navigation Slider"
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-neutral-200" />
-                <span>Menu</span>
-                {isAuthenticated && user.purchasedProductIds.length > 0 && (
-                  <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                )}
-              </button>
 
             </div>
 
@@ -429,7 +418,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <div className="p-3.5 bg-[#FAF9F5] border border-neutral-300 rounded-xl space-y-2.5">
                   <div>
                     <p className="font-serif text-sm font-bold text-neutral-950">Unlock Instant Access</p>
-                    <p className="text-xs text-neutral-600">Sign in to save prompts, templates, and license keys.</p>
+                    <p className="text-xs text-neutral-600">Sign in to access your orders, invoices, and saved toolkits.</p>
                   </div>
                   <button
                     onClick={handleGoogleLogin}

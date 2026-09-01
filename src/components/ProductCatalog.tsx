@@ -3,7 +3,7 @@ import { Product } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useAnalytics } from '../context/AnalyticsContext';
-import { ArrowUpRight, Check, ShoppingBag, Lock, Sparkles, Layers, ExternalLink, Zap } from 'lucide-react';
+import { ArrowUpRight, Check, ShoppingBag, ExternalLink, Zap, Layers } from 'lucide-react';
 
 interface ProductCatalogProps {
   products: Product[];
@@ -15,8 +15,7 @@ interface ProductCatalogProps {
 export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   products,
   searchQuery,
-  onSelectProduct,
-  onOpenLibrary
+  onSelectProduct
 }) => {
   const { isProductOwned } = useAuth();
   const { addToCart, isInCart, openCheckout } = useCart();
@@ -37,154 +36,134 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   });
 
   return (
-    <section id="catalog-section" className="py-8 sm:py-12 bg-[#FAF9F5]">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <section id="catalog-section" className="py-12 sm:py-16 bg-[#FAF9F5]">
+      <div className="max-w-[1536px] w-full mx-auto px-4 sm:px-6 lg:px-10">
         
-        {/* Clean Catalog Header */}
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-4 sm:pb-5 border-b-2 border-neutral-900 gap-2 sm:gap-4 mb-6 sm:mb-8">
+        {/* Catalog Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-5 border-b border-neutral-300 gap-2 mb-8 sm:mb-10">
           <div>
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-950 tracking-tight">
-              Featured Digital Assets & Toolkits
+              Curated Digital Products & Toolkits
             </h2>
-            <p className="text-sm sm:text-base text-neutral-600 mt-0.5">
-              Select any digital product to explore its specifications, feature breakdown, and instant access license.
-            </p>
           </div>
 
-          <div className="text-xs sm:text-sm font-semibold text-neutral-700">
-            Showing {filteredProducts.length} digital asset{filteredProducts.length === 1 ? '' : 's'}
+          <div className="text-xs sm:text-sm font-medium text-neutral-500">
+            {filteredProducts.length} digital asset{filteredProducts.length === 1 ? '' : 's'} available
           </div>
         </div>
 
         {/* Empty State */}
         {filteredProducts.length === 0 && (
-          <div className="py-12 sm:py-16 text-center bg-white border border-dashed border-neutral-300 rounded-xl p-6 sm:p-8">
-            <p className="font-serif text-2xl sm:text-3xl font-bold text-neutral-900">
-              No digital assets found for "{searchQuery}"
+          <div className="py-16 text-center bg-white border border-neutral-300 rounded-2xl p-8 max-w-xl mx-auto">
+            <p className="font-serif text-xl sm:text-2xl font-bold text-neutral-900">
+              No digital assets found for &quot;{searchQuery}&quot;
             </p>
-            <p className="text-sm sm:text-base text-neutral-600 mt-1.5">
-              Try searching for "resource", "prompt", "architecture", or "ui".
+            <p className="text-xs sm:text-sm text-neutral-500 mt-1.5">
+              Try searching for &quot;resource&quot;, &quot;ui&quot;, &quot;templates&quot;, or &quot;prompt&quot;.
             </p>
           </div>
         )}
 
-        {/* High-Legibility Shop Catalog Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProducts.map((product, idx) => {
+        {/* Proportional, Standard Card Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {filteredProducts.map((product) => {
             const isOwned = isProductOwned(product.id);
             const inCart = isInCart(product.id);
+            const discountPercent = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
 
             return (
               <div
-                key={`prod-card-${product.id}-${idx}`}
+                key={product.id}
                 id={`product-card-${product.id}`}
-                className="bg-white border-2 border-neutral-300 hover:border-neutral-900 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 shadow-xs hover:shadow-lg group"
+                className="bg-white border-[2.5px] border-black rounded-2xl p-6 flex flex-col justify-between shadow-[4px_4px_0px_#000] hover:shadow-[7px_7px_0px_#000] hover:-translate-x-[1px] hover:-translate-y-[1px] transition-all duration-150 group space-y-5"
               >
-                {/* Top: Category Badge & Ownership status */}
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-neutral-100 border border-neutral-200 rounded-lg text-xs font-bold text-neutral-800 uppercase tracking-wide">
-                      <Layers className="w-3.5 h-3.5 text-neutral-900" />
+                {/* Top: Category Pill & Status */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FFE600] border-2 border-black rounded-lg text-xs font-black text-black uppercase tracking-wide shadow-[2px_2px_0px_#000]">
+                      <Layers className="w-3.5 h-3.5 text-black stroke-[2.5]" />
                       <span>{product.badge || 'Digital Asset'}</span>
                     </span>
 
                     {isOwned && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-lg text-xs font-bold shrink-0">
-                        <Check className="w-3.5 h-3.5" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[#86EFAC] text-black border-2 border-black rounded-md text-xs font-black shadow-[2px_2px_0px_#000] shrink-0">
+                        <Check className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Purchased</span>
                       </span>
                     )}
                   </div>
 
-                  {/* Product Title - Clear Serif with navigation click */}
+                  {/* Title */}
                   <h3
                     onClick={() => {
-                      logEvent('page_view', `Clicked product card: ${product.name}`);
+                      logEvent('page_view', `Clicked product: ${product.name}`);
                       onSelectProduct(product);
                     }}
-                    className="font-serif text-xl sm:text-2xl font-bold text-neutral-950 group-hover:text-black leading-snug cursor-pointer hover:underline mb-2"
+                    className="font-serif text-xl sm:text-2xl font-black text-black group-hover:underline leading-snug cursor-pointer pt-1"
                   >
                     {product.name}
                   </h3>
 
-                  {/* Tagline / Subtitle */}
-                  <p className="text-sm text-neutral-600 leading-relaxed mb-4 line-clamp-2">
+                  {/* Tagline */}
+                  <p className="text-xs sm:text-sm text-neutral-700 line-clamp-3 leading-relaxed font-medium">
                     {product.tagline}
                   </p>
-
-                  {/* Key Highlights Teaser Box */}
-                  <div className="space-y-1.5 mb-5 bg-[#FAF9F5] p-3 rounded-xl border border-neutral-200">
-                    <span className="text-[11px] font-bold text-neutral-900 uppercase tracking-wider block">
-                      Asset Specifications:
-                    </span>
-                    <p className="text-xs text-neutral-600 font-medium leading-snug">
-                      {product.fileSizeOrTokens}
-                    </p>
-                  </div>
-
-                  {/* Delivery Format badge */}
-                  <div className="text-xs font-medium text-neutral-700 mb-4 flex items-center gap-1.5">
-                    <span className="font-bold text-neutral-950">Delivery:</span>
-                    <span className="truncate">{product.compatibility.split('•')[0] || 'Instant Cloud Vault Access'}</span>
-                  </div>
                 </div>
 
-                {/* Bottom: Price and Purchase Actions */}
-                <div className="pt-4 border-t border-neutral-200 mt-auto space-y-3">
+                {/* Bottom: Price and Actions */}
+                <div className="pt-4 border-t-2 border-black space-y-3.5 mt-auto">
                   <div className="flex items-baseline justify-between">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-neutral-500 block">Price</span>
+                      <span className="text-[10px] uppercase font-black text-neutral-500 block mb-0.5">
+                        Instant Access
+                      </span>
                       <div className="flex items-baseline gap-2">
-                        <span className="font-serif text-2xl sm:text-3xl font-extrabold text-neutral-950">
+                        <span className="font-serif text-2xl sm:text-3xl font-black text-black">
                           ₹{product.price}
                         </span>
-                        <span className="text-sm text-neutral-400 line-through">
+                        <span className="text-sm text-neutral-400 line-through font-bold">
                           ₹{product.originalPrice}
+                        </span>
+                        <span className="text-xs font-black text-black bg-[#FDA4AF] border-2 border-black px-2 py-0.5 rounded shadow-[1.5px_1.5px_0px_#000]">
+                          {discountPercent}% OFF
                         </span>
                       </div>
                     </div>
 
                     <button
+                      type="button"
                       onClick={() => onSelectProduct(product)}
-                      className="px-3 py-1.5 text-xs font-bold text-neutral-900 bg-neutral-100 hover:bg-neutral-200 rounded-lg flex items-center gap-1 transition-colors"
+                      className="text-xs font-black text-black hover:underline flex items-center gap-1 cursor-pointer"
                     >
-                      <span>View Details</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <span>Explore</span>
+                      <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                     </button>
                   </div>
 
                   {/* Action Buttons */}
                   {isOwned ? (
-                    <div className="grid grid-cols-2 gap-2">
-                      <a
-                        href={product.fullPayload.downloadLink || 'https://docs.google.com/document/d/11SISqtCZLW36a-0J7-CtQOCUL6DybSUrDl002R9N1_Q/edit?usp=drive_link'}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="py-3 bg-neutral-950 hover:bg-black text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors shadow-xs"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        <span>Open Asset</span>
-                      </a>
-                      <button
-                        onClick={onOpenLibrary}
-                        className="py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors border border-neutral-300"
-                      >
-                        <Lock className="w-3.5 h-3.5" />
-                        <span>Vault</span>
-                      </button>
-                    </div>
+                    <a
+                      href={product.fullPayload.downloadLink || 'https://docs.google.com/document/d/11SISqtCZLW36a-0J7-CtQOCUL6DybSUrDl002R9N1_Q/edit?usp=drive_link'}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="neo-btn-primary w-full py-3 bg-[#FFE600] text-black font-black text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all"
+                    >
+                      <ExternalLink className="w-4 h-4 stroke-[2.5]" />
+                      <span>Open Master Document</span>
+                    </a>
                   ) : (
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-2 gap-2.5">
                       <button
+                        type="button"
                         onClick={() => {
                           addToCart(product);
                           logEvent('cart_add', `Added to cart: ${product.name}`);
                         }}
                         disabled={inCart}
-                        className={`py-3 px-2 text-xs font-bold rounded-xl border flex items-center justify-center gap-1 transition-all ${
+                        className={`neo-btn py-2.5 px-2 text-xs font-bold rounded-xl flex items-center justify-center gap-1 transition-all cursor-pointer ${
                           inCart
-                            ? 'bg-neutral-100 text-neutral-500 border-neutral-300 cursor-default'
-                            : 'bg-white hover:bg-neutral-100 text-neutral-950 border-neutral-900'
+                            ? 'bg-neutral-200 text-neutral-500 border-2 border-neutral-400 cursor-default shadow-none'
+                            : 'bg-white text-black'
                         }`}
                       >
                         <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
@@ -192,13 +171,14 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                       </button>
 
                       <button
+                        type="button"
                         onClick={() => {
-                          logEvent('checkout_started', `Direct buy for ${product.name}`);
+                          logEvent('checkout_started', `Catalog buy: ${product.name}`);
                           openCheckout(product);
                         }}
-                        className="py-3 px-2 bg-neutral-950 hover:bg-black text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1 transition-all shadow-xs active:scale-[0.98]"
+                        className="neo-btn-primary py-2.5 px-2 text-xs font-black rounded-xl flex items-center justify-center gap-1 transition-all cursor-pointer"
                       >
-                        <Zap className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                        <Zap className="w-3.5 h-3.5 fill-black text-black" />
                         <span>Buy Now</span>
                       </button>
                     </div>

@@ -56,7 +56,7 @@ export interface OrderRecord {
   productName: string;
   pricePaid: number;
   purchaseDate: string;
-  licenseKey: string;
+  licenseKey?: string;
   paymentMethod: 'UPI' | 'Card' | 'NetBanking' | 'QR' | 'Free Grant' | 'UPI (QR / App)' | 'Community Grant (Free Bypass)';
   customerEmail: string;
   customerName?: string;

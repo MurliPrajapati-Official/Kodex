@@ -18,7 +18,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer className="border-t border-neutral-300 bg-[#F4F3EE] pt-14 pb-12 text-base text-neutral-700">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1536px] w-full mx-auto px-4 sm:px-6 lg:px-10">
         
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-neutral-300">
           
@@ -114,10 +114,10 @@ export const Footer: React.FC<FooterProps> = ({
             ) : (
               <div className="space-y-2">
                 <p className="text-base text-neutral-600 leading-normal">
-                  Access your orders, license keys, and profile settings.
+                  Access your orders, tax invoices, and profile settings.
                 </p>
                 <button
-                  onClick={() => openAuthModal('Access your orders, license keys, and profile settings.')}
+                  onClick={() => openAuthModal('Access your orders, tax invoices, and profile settings.')}
                   className="text-sm font-bold text-neutral-950 hover:underline inline-block pt-1 cursor-pointer"
                 >
                   Sign in with Google →

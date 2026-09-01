@@ -13,6 +13,7 @@ import {
   getDoc,
   setDoc,
   updateDoc,
+  deleteDoc,
   arrayUnion,
   onSnapshot
 } from '../lib/firebase';
@@ -24,6 +25,7 @@ interface AuthContextType {
   loginWithGoogle: () => Promise<void>;
   loginDirectly: (email: string, name?: string) => Promise<void>;
   logout: () => Promise<void>;
+  deleteAccountAndEraseData: () => Promise<void>;
   updateProfile: (updated: Partial<UserProfile>) => Promise<void>;
   unlockProduct: (productId: string) => Promise<void>;
   isProductOwned: (productId: string) => boolean;
@@ -275,6 +277,46 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.removeItem(STORAGE_KEY);
   };
 
+  const deleteAccountAndEraseData = async () => {
+    setIsLoading(true);
+    try {
+      // 1. Permanently delete user document from Firestore database
+      if (user?.id) {
+        try {
+          const userRef = doc(db, 'users', user.id);
+          await deleteDoc(userRef);
+        } catch (err) {
+          console.warn('Firestore user deletion warning:', err);
+        }
+      }
+
+      // 2. Delete Firebase Auth user if authenticated
+      if (auth.currentUser) {
+        try {
+          await auth.currentUser.delete();
+        } catch (authErr) {
+          console.warn('Firebase Auth user deletion note:', authErr);
+        }
+      }
+
+      // 3. Sign out of any remaining sessions
+      try {
+        await signOut(auth);
+      } catch {
+        // Ignore error
+      }
+    } finally {
+      // 4. Wipe all browser storage and local memory
+      setUser(null);
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem('kodex_purchased_products');
+      localStorage.removeItem('kodex_user_orders');
+      localStorage.removeItem('kodex_telemetry_events');
+      sessionStorage.clear();
+      setIsLoading(false);
+    }
+  };
+
   const updateProfile = async (updated: Partial<UserProfile>) => {
     if (!user) return;
     const merged = {
@@ -331,6 +373,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         loginWithGoogle,
         loginDirectly,
         logout,
+        deleteAccountAndEraseData,
         updateProfile,
         unlockProduct,
         isProductOwned,

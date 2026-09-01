@@ -1,131 +1,61 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { AuthProvider } from './context/AuthContext';
 import { AnalyticsProvider } from './context/AnalyticsContext';
 import { CartProvider, useCart } from './context/CartContext';
+import { RouterProvider, useRouter } from './context/RouterContext';
 import { DIGITAL_PRODUCTS } from './data/products';
-import { Product } from './types';
 
 import { Header } from './components/Header';
-import { SearchHero } from './components/SearchHero';
-import { ProductCatalog } from './components/ProductCatalog';
-import { ProductDetailPage } from './components/ProductDetailPage';
+import { Footer } from './components/Footer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { CartDrawer } from './components/CartDrawer';
 import { AuthModal } from './components/AuthModal';
-import { AccountSettingsPage, AccountTab } from './components/AccountSettingsPage';
-import { LegalPage, LegalTab } from './components/LegalPage';
-import { Footer } from './components/Footer';
+
+import { CatalogPage } from './pages/CatalogPage';
+import { ProductPage } from './pages/ProductPage';
+import { AccountPage } from './pages/AccountPage';
+import { LegalPage } from './pages/LegalPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 const StorefrontInner: React.FC = () => {
-  const [currentView, setCurrentView] = useState<'catalog' | 'product' | 'account' | 'legal'>('catalog');
-  const [accountTab, setAccountTab] = useState<AccountTab>('orders');
-  const [legalTab, setLegalTab] = useState<LegalTab>('privacy');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(DIGITAL_PRODUCTS[0] || null);
-
+  const { route, navigateToCatalog, navigateToAccount, navigateToLegal } = useRouter();
   const { isCheckoutOpen, checkoutProduct, openCheckout, closeCheckout } = useCart();
-
-  const handleNavigateToAccount = (tab: AccountTab = 'orders') => {
-    setAccountTab(tab);
-    setCurrentView('account');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleNavigateToCatalog = () => {
-    setCurrentView('catalog');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleSelectProduct = (product: Product) => {
-    setSelectedProduct(product);
-    setCurrentView('product');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleNavigateToLegal = (tab: LegalTab = 'privacy') => {
-    setLegalTab(tab);
-    setCurrentView('legal');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] text-neutral-900 flex flex-col selection:bg-neutral-900 selection:text-white">
-      {/* 1. Top Header */}
+      {/* 1. Global Header with navigation */}
       <Header
-        currentView={currentView === 'product' ? 'catalog' : currentView}
-        onNavigateToCatalog={handleNavigateToCatalog}
-        onNavigateToAccount={handleNavigateToAccount}
-        onNavigateToLegal={handleNavigateToLegal}
+        currentView={route.type === 'product' ? 'catalog' : (route.type as any)}
+        onNavigateToCatalog={navigateToCatalog}
+        onNavigateToAccount={(tab) => navigateToAccount(tab)}
+        onNavigateToLegal={(tab) => navigateToLegal(tab)}
       />
 
-      {/* 2. Main Page Views: Catalog / Dedicated Product Page / Account Vault / Legal Page */}
+      {/* 2. Dedicated Individual Pages (Catalog, Product Preview, Account/Settings, Legal) */}
       <main className="flex-1">
-        {currentView === 'catalog' && (
-          <>
-            {/* Search & Hero */}
-            <SearchHero
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              products={DIGITAL_PRODUCTS}
-              onSelectProduct={handleSelectProduct}
-            />
-
-            {/* Shop Catalog Grid */}
-            <ProductCatalog
-              products={DIGITAL_PRODUCTS}
-              searchQuery={searchQuery}
-              onSelectProduct={handleSelectProduct}
-              onOpenLibrary={() => handleNavigateToAccount('vault')}
-            />
-          </>
-        )}
-
-        {/* Dedicated Product Page */}
-        {currentView === 'product' && selectedProduct && (
-          <ProductDetailPage
-            product={selectedProduct}
-            onBackToCatalog={handleNavigateToCatalog}
-            onOpenVault={() => handleNavigateToAccount('vault')}
-            onNavigateToLegal={handleNavigateToLegal}
-          />
-        )}
-
-        {currentView === 'account' && (
-          <AccountSettingsPage
-            products={DIGITAL_PRODUCTS}
-            activeTab={accountTab}
-            onTabChange={setAccountTab}
-            onBackToCatalog={handleNavigateToCatalog}
-            onNavigateToLegal={handleNavigateToLegal}
-          />
-        )}
-
-        {currentView === 'legal' && (
-          <LegalPage
-            initialTab={legalTab}
-            onBackToCatalog={handleNavigateToCatalog}
-          />
-        )}
+        {route.type === 'catalog' && <CatalogPage products={DIGITAL_PRODUCTS} />}
+        {route.type === 'product' && <ProductPage products={DIGITAL_PRODUCTS} />}
+        {route.type === 'account' && <AccountPage products={DIGITAL_PRODUCTS} />}
+        {route.type === 'legal' && <LegalPage />}
+        {route.type === '404' && <NotFoundPage />}
       </main>
 
-      {/* 3. Footer with direct links to legal & account pages */}
+      {/* 3. Global Footer */}
       <Footer
-        onNavigateToLegal={handleNavigateToLegal}
-        onNavigateToAccount={handleNavigateToAccount}
-        onNavigateToCatalog={handleNavigateToCatalog}
+        onNavigateToLegal={(tab) => navigateToLegal(tab)}
+        onNavigateToAccount={(tab) => navigateToAccount(tab)}
+        onNavigateToCatalog={navigateToCatalog}
       />
 
-      {/* Checkout Modal, Cart Drawer & Mandatory Auth Modal */}
+      {/* Checkout Modal, Cart Drawer & Auth Modal */}
       <CheckoutModal
         product={checkoutProduct}
         isOpen={isCheckoutOpen}
         onClose={closeCheckout}
-        onOpenLibrary={() => handleNavigateToAccount('vault')}
+        onOpenLibrary={() => navigateToAccount('vault')}
       />
 
-      <CartDrawer
-        onOpenCheckout={() => openCheckout(null)}
-      />
+      <CartDrawer onOpenCheckout={() => openCheckout(null)} />
 
       <AuthModal />
     </div>
@@ -137,7 +67,9 @@ export default function App() {
     <AnalyticsProvider>
       <AuthProvider>
         <CartProvider>
-          <StorefrontInner />
+          <RouterProvider>
+            <StorefrontInner />
+          </RouterProvider>
         </CartProvider>
       </AuthProvider>
     </AnalyticsProvider>

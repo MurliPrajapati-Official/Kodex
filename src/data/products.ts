@@ -7,8 +7,8 @@ export const DIGITAL_PRODUCTS: Product[] = [
     name: 'Curated Web Design, UI/UX & Developer Resource Master Database',
     tagline: 'The definitive private directory of 32+ elite UI component libraries, 3D web portals, GSAP motion suites, and production templates.',
     category: 'templates',
-    price: 150,
-    originalPrice: 499,
+    price: 69,
+    originalPrice: 149,
     badge: 'Featured Bestseller',
     description: `Stop wasting dozens of hours searching for high-end web inspiration, obscure UI component repos, and animation libraries. This curated master resource directory gives you immediate access to the secret toolkits top creative agencies and elite front-end engineers rely on.
 
@@ -48,10 +48,9 @@ Unlock instant access to the live Google Docs database with direct bookmarks, li
       instructions: 'Purchase to unlock the full live Google Docs master document and direct bookmarks.'
     },
     fullPayload: {
-      downloadLink: 'https://docs.google.com/document/d/11SISqtCZLW36a-0J7-CtQOCUL6DybSUrDl002R9N1_Q/edit?usp=drive_link',
+      downloadLink: import.meta.env.VITE_MASTER_DOCUMENT_URL || '',
       rawPrompt: `WEB DESIGN / UI-UX MASTER RESOURCE DIRECTORY:
-Access the complete live document here:
-https://docs.google.com/document/d/11SISqtCZLW36a-0J7-CtQOCUL6DybSUrDl002R9N1_Q/edit?usp=drive_link
+Access the complete live document in your KODEX Account Vault.
 
 Includes 8 pillars covering 32+ vetted tools across UI Components, 3D Inspiration, GSAP Animation, Templates, Design Systems, Color Palettes, Graphics, and Typography.`,
       accessKeyInstructions: 'Click "Open Resources Document (Google Docs)" to open the full resource database.'

@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useAnalytics } from '../context/AnalyticsContext';
 import { RESOURCE_PILLARS } from '../data/products';
+import { generateAndDownloadInvoice } from '../utils/invoice';
 import {
   User,
   PackageCheck,
@@ -21,10 +22,10 @@ import {
   CheckCircle2,
   Trash2,
   FileText,
-  Key,
   Globe,
   Sparkles,
-  Bookmark
+  Bookmark,
+  UserX
 } from 'lucide-react';
 
 export type AccountTab = 'orders' | 'vault' | 'profile' | 'preferences';
@@ -44,7 +45,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
   onBackToCatalog,
   onNavigateToLegal
 }) => {
-  const { user, isAuthenticated, loginWithGoogle, logout, updateProfile, openAuthModal } = useAuth();
+  const { user, isAuthenticated, loginWithGoogle, logout, updateProfile, openAuthModal, deleteAccountAndEraseData } = useAuth();
   const { orders } = useCart();
   const { clearTelemetryData } = useAnalytics();
 
@@ -55,9 +56,8 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
   const [downloadReceipts, setDownloadReceipts] = useState(true);
   const [profileSaved, setProfileSaved] = useState(false);
 
-  // Copy state for prompts & licenses
+  // Copy state for prompts
   const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
-  const [copiedLicenseKey, setCopiedLicenseKey] = useState<string | null>(null);
   const [sessionCleared, setSessionCleared] = useState(false);
 
   // Sync profile when user changes
@@ -82,12 +82,6 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
     navigator.clipboard.writeText(text);
     setCopiedPromptId(id);
     setTimeout(() => setCopiedPromptId(null), 2000);
-  };
-
-  const handleCopyLicense = (key: string) => {
-    navigator.clipboard.writeText(key);
-    setCopiedLicenseKey(key);
-    setTimeout(() => setCopiedLicenseKey(null), 2000);
   };
 
   const handleClearSession = () => {
@@ -188,7 +182,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <div className="max-w-[1536px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12">
       
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 sm:pb-5 border-b border-neutral-300">
@@ -314,7 +308,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                     Order History & Invoices
                   </h2>
                   <p className="text-xs sm:text-sm text-neutral-600">
-                    Verified receipts, commercial license keys, and direct digital deliverables.
+                    Verified receipts, tax invoices, and direct digital deliverables.
                   </p>
                 </div>
                 <span className="text-xs font-semibold text-neutral-500">
@@ -332,7 +326,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                       No Orders Yet
                     </h3>
                     <p className="text-xs sm:text-sm text-neutral-600 max-w-sm mx-auto">
-                      When you acquire prompts or templates, your license keys and downloads will appear here.
+                      When you acquire toolkits or templates, your invoices and direct access links will appear here.
                     </p>
                   </div>
                   <div className="pt-1">
@@ -347,8 +341,6 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
               ) : (
                 <div className="space-y-3 sm:space-y-4">
                   {synthesizedOrders.map(({ order, product }, idx) => {
-                    const license = order?.licenseKey || `KODEX-LIC-${product.id.slice(0, 4).toUpperCase()}-9841`;
-                    const isLicenseCopied = copiedLicenseKey === license;
                     const isPromptCopied = copiedPromptId === product.id;
                     const itemKey = order?.orderId ? `order-rec-${order.orderId}` : `order-synth-${product.id}-${idx}`;
 
@@ -386,48 +378,43 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                                 ? 'text-blue-900 bg-blue-100 border-blue-300'
                                 : 'text-emerald-800 bg-emerald-100 border-emerald-300'
                             }`}>
-                              {order?.pricePaid === 0 ? 'Community Grant' : 'Active License'}
+                              {order?.pricePaid === 0 ? 'Community Grant' : 'Paid & Confirmed'}
                             </span>
                           </div>
                         </div>
 
-                        {/* License Key Pill */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 p-2 sm:p-2.5 bg-white border border-neutral-200 rounded-lg text-xs">
-                          <div className="flex items-center gap-1.5 truncate max-w-full">
-                            <Key className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
-                            <span className="font-bold text-neutral-600 shrink-0">Key:</span>
-                            <code className="font-mono font-bold text-neutral-900 truncate">{license}</code>
-                          </div>
-                          <button
-                            onClick={() => handleCopyLicense(license)}
-                            className="text-xs font-bold text-neutral-800 hover:text-black flex items-center gap-1 bg-neutral-100 px-2.5 py-1 rounded hover:bg-neutral-200 transition-colors shrink-0"
-                          >
-                            {isLicenseCopied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
-                            <span>{isLicenseCopied ? 'Copied' : 'Copy'}</span>
-                          </button>
-                        </div>
-
-                        {/* Quick Deliverable Actions */}
+                        {/* Order Deliverable Actions & Invoice */}
                         <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                          {product.fullPayload.rawPrompt && (
-                            <button
-                              onClick={() => handleCopyPrompt(product.id, product.fullPayload.rawPrompt)}
-                              className="px-3 py-1.5 bg-neutral-900 hover:bg-black text-white font-bold text-xs rounded-md flex items-center gap-1.5 transition-colors"
-                            >
-                              {isPromptCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                              <span>{isPromptCopied ? 'Copied to Clipboard' : 'Copy Full Prompt'}</span>
-                            </button>
-                          )}
+                          <button
+                            type="button"
+                            onClick={() => generateAndDownloadInvoice(order || {}, product, user?.name, user?.email)}
+                            className="px-3.5 py-2 bg-neutral-950 hover:bg-black text-white font-bold text-xs rounded-lg flex items-center gap-1.5 transition-all shadow-2xs active:scale-[0.98] cursor-pointer"
+                          >
+                            <FileText className="w-3.5 h-3.5 text-emerald-400" />
+                            <span>Download Invoice</span>
+                          </button>
 
                           {product.fullPayload.downloadLink && (
                             <a
                               href={product.fullPayload.downloadLink}
-                              download={`${product.id}.zip`}
-                              className="px-3 py-1.5 bg-neutral-900 hover:bg-black text-white font-bold text-xs rounded-md flex items-center gap-1.5 transition-colors"
+                              target="_blank"
+                              rel="noreferrer"
+                              className="px-3.5 py-2 border border-neutral-300 hover:border-neutral-900 text-neutral-900 bg-white font-bold text-xs rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
                             >
-                              <Download className="w-3.5 h-3.5" />
-                              <span>Download ZIP</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                              <span>Open Master Resources (Google Docs)</span>
                             </a>
+                          )}
+
+                          {product.fullPayload.rawPrompt && (
+                            <button
+                              type="button"
+                              onClick={() => handleCopyPrompt(product.id, product.fullPayload.rawPrompt)}
+                              className="px-3 py-2 border border-neutral-200 hover:border-neutral-400 text-neutral-700 bg-neutral-100 font-bold text-xs rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
+                            >
+                              {isPromptCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                              <span>{isPromptCopied ? 'Copied Prompt' : 'Copy Full Prompt'}</span>
+                            </button>
                           )}
 
                           {product.fullPayload.githubRepoUrl && (
@@ -435,7 +422,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                               href={product.fullPayload.githubRepoUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="px-3 py-1.5 border border-neutral-300 hover:border-neutral-900 text-neutral-900 font-bold text-xs rounded-md flex items-center gap-1 bg-white transition-colors"
+                              className="px-3 py-2 border border-neutral-300 hover:border-neutral-900 text-neutral-900 font-bold text-xs rounded-lg flex items-center gap-1 bg-white transition-colors cursor-pointer"
                             >
                               <span>GitHub</span>
                               <ExternalLink className="w-3.5 h-3.5" />
@@ -675,7 +662,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                     required
                   />
                   <p className="text-[11px] text-neutral-500 mt-1">
-                    All digital licenses, PDF receipts, and order download links are delivered to this address.
+                    All digital order receipts, PDF tax invoices, and direct access links are delivered to this address.
                   </p>
                 </div>
 
@@ -794,7 +781,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                 <div className="pt-0.5">
                   <button
                     onClick={handleClearSession}
-                    className="px-3.5 py-1.5 border border-neutral-300 hover:border-neutral-900 text-neutral-900 font-bold text-xs rounded-md transition-colors bg-white"
+                    className="px-3.5 py-1.5 border border-neutral-300 hover:border-neutral-900 text-neutral-900 font-bold text-xs rounded-md transition-colors bg-white cursor-pointer"
                   >
                     Clear Local Cache
                   </button>
@@ -804,6 +791,32 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                     ✓ Local session cache cleared successfully.
                   </p>
                 )}
+              </div>
+
+              {/* Permanent Account & Database Data Deletion */}
+              <div className="p-4 bg-red-50/70 border border-red-200 rounded-xl space-y-2.5">
+                <div className="flex items-center gap-2 font-bold text-red-950 text-sm sm:text-base">
+                  <UserX className="w-4 h-4 text-red-700" />
+                  <span>Right to Erasure • Delete Account & Database Records</span>
+                </div>
+                <p className="text-xs text-red-800/90 leading-normal">
+                  In compliance with DPDP Act 2023 (Sec. 12) and GDPR (Art. 17), you can permanently delete your user profile (<code className="font-mono text-red-950 bg-red-100 px-1 py-0.5 rounded">{user?.email}</code>) and all personal data from the Google Cloud Firestore database.
+                </p>
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (window.confirm('Are you sure you want to permanently delete your account and erase all your personal data from the database? This action cannot be undone.')) {
+                        deleteAccountAndEraseData();
+                        onBackToCatalog();
+                      }
+                    }}
+                    className="px-3.5 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-lg transition-colors shadow-2xs cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <UserX className="w-3.5 h-3.5" />
+                    <span>Permanently Erase My Data from Database</span>
+                  </button>
+                </div>
               </div>
 
             </div>
