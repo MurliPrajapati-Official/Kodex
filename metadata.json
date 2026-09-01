@@ -1,0 +1,8 @@
+{
+  "name": "KODEX — Digital Products & Developer Assets Store",
+  "description": "Minimalist digital storefront for developer toolkits, curated resource master databases, prompt vaults, and digital engineering assets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
