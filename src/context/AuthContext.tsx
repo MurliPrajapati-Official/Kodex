@@ -118,7 +118,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
           setIsLoading(false);
         }, (error) => {
-          console.warn('Firestore snapshot error:', error);
+          console.warn('Firestore snapshot warning:', error);
+          // Fallback: Ensure user profile is set even if Firestore snapshot fails
+          const fallbackProfile: UserProfile = {
+            id: fbUser.uid,
+            name: fbUser.displayName || 'Customer',
+            email: fbUser.email || 'customer@store.dev',
+            photoURL: fbUser.photoURL || undefined,
+            provider: 'google',
+            joinedAt: new Date().toISOString(),
+            purchasedProductIds: Array.from(new Set(user?.purchasedProductIds || []))
+          };
+          setUser((prev) => prev || fallbackProfile);
           setIsLoading(false);
         });
 
@@ -151,13 +162,36 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const result = await signInWithPopup(auth, googleProvider);
       const fbUser = result.user;
       
-      // Sync immediately to Firestore
-      const userRef = doc(db, 'users', fbUser.uid);
-      const snap = await getDoc(userRef);
-
       let existingPurchases: string[] = [];
-      if (snap.exists()) {
-        existingPurchases = snap.data().purchasedProductIds || [];
+      let joinedAt = new Date().toISOString();
+
+      // Gracefully fetch or sync user profile in Firestore
+      try {
+        const userRef = doc(db, 'users', fbUser.uid);
+        const snap = await getDoc(userRef);
+
+        if (snap.exists()) {
+          const data = snap.data();
+          existingPurchases = data.purchasedProductIds || [];
+          joinedAt = data.joinedAt || joinedAt;
+        }
+
+        const updatedProfile: UserProfile = {
+          id: fbUser.uid,
+          name: fbUser.displayName || 'Verified Customer',
+          email: fbUser.email || 'customer@store.dev',
+          photoURL: fbUser.photoURL || undefined,
+          provider: 'google',
+          joinedAt,
+          purchasedProductIds: Array.from(new Set(existingPurchases))
+        };
+
+        await setDoc(userRef, {
+          ...updatedProfile,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (firestoreErr) {
+        console.warn('Firestore profile sync warning:', firestoreErr);
       }
 
       const updatedProfile: UserProfile = {
@@ -166,14 +200,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         email: fbUser.email || 'customer@store.dev',
         photoURL: fbUser.photoURL || undefined,
         provider: 'google',
-        joinedAt: snap.exists() ? snap.data().joinedAt : new Date().toISOString(),
+        joinedAt,
         purchasedProductIds: Array.from(new Set(existingPurchases))
       };
-
-      await setDoc(userRef, {
-        ...updatedProfile,
-        updatedAt: new Date().toISOString()
-      }, { merge: true });
 
       setUser(updatedProfile);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedProfile));

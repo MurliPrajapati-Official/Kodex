@@ -14,7 +14,7 @@ export const Footer: React.FC<FooterProps> = ({
   onNavigateToAccount,
   onNavigateToCatalog
 }) => {
-  const { isAuthenticated, loginWithGoogle } = useAuth();
+  const { isAuthenticated, loginWithGoogle, openAuthModal } = useAuth();
 
   return (
     <footer className="border-t border-neutral-300 bg-[#F4F3EE] pt-14 pb-12 text-base text-neutral-700">
@@ -117,8 +117,8 @@ export const Footer: React.FC<FooterProps> = ({
                   Access your orders, license keys, and profile settings.
                 </p>
                 <button
-                  onClick={() => loginWithGoogle('murliprajapati228@gmail.com', 'Murli Prajapati')}
-                  className="text-sm font-bold text-neutral-950 hover:underline inline-block pt-1"
+                  onClick={() => openAuthModal('Access your orders, license keys, and profile settings.')}
+                  className="text-sm font-bold text-neutral-950 hover:underline inline-block pt-1 cursor-pointer"
                 >
                   Sign in with Google →
                 </button>

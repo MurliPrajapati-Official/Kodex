@@ -44,7 +44,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
   onBackToCatalog,
   onNavigateToLegal
 }) => {
-  const { user, isAuthenticated, loginWithGoogle, logout, updateProfile } = useAuth();
+  const { user, isAuthenticated, loginWithGoogle, logout, updateProfile, openAuthModal } = useAuth();
   const { orders } = useCart();
   const { clearTelemetryData } = useAnalytics();
 
@@ -145,8 +145,14 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
 
           <div className="pt-2">
             <button
-              onClick={() => loginWithGoogle()}
-              className="inline-flex items-center gap-2.5 bg-neutral-900 hover:bg-black text-white px-6 py-3.5 text-sm sm:text-base font-bold rounded-xl transition-all shadow-md active:scale-[0.98]"
+              onClick={async () => {
+                try {
+                  await loginWithGoogle();
+                } catch {
+                  openAuthModal('Sign in to access your purchase history and download keys.');
+                }
+              }}
+              className="inline-flex items-center gap-2.5 bg-neutral-900 hover:bg-black text-white px-6 py-3.5 text-sm sm:text-base font-bold rounded-xl transition-all shadow-md active:scale-[0.98] cursor-pointer"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24">
                 <path

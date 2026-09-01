@@ -32,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({
   onNavigateToAccount,
   onNavigateToLegal
 }) => {
-  const { user, isAuthenticated, loginWithGoogle, logout } = useAuth();
+  const { user, isAuthenticated, loginWithGoogle, logout, openAuthModal } = useAuth();
   const { items, setIsCartOpen } = useCart();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -68,6 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
       await loginWithGoogle();
     } catch (err) {
       console.warn('Sign-in error in header:', err);
+      openAuthModal('Sign in to access your digital vault, cart, and account settings.');
     } finally {
       setIsLoggingIn(false);
       setIsMobileMenuOpen(false);
